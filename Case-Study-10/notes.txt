@@ -1,0 +1,74 @@
+Heart Disease Dataset Notes
+
+1. Target Variable
+
+- target: Indicates presence of heart disease
+  0 → No disease
+  1 → Disease
+- Binary classification problem
+- Dependent variable for modeling
+
+2. Categorical / Ordinal Variables
+
+- sex: Patient gender
+  0 → Female
+  1 → Male
+
+- cp (chest pain type): 4 categories
+  0 → Typical Angina
+  1 → Atypical Angina
+  2 → Non-anginal Pain
+  3 → Asymptomatic
+
+- fbs (fasting blood sugar)
+  0 → ≤ 120 mg/dl
+  1 → > 120 mg/dl
+
+- restecg (resting electrocardiographic results): 0,1,2\
+
+- exang (exercise induced angina)
+  0 → No
+  1 → Yes
+
+- slope (slope of peak exercise ST segment): 0,1,2 → ascending, flat, descending
+
+- thal (thalassemia)
+  0 → Normal
+  1 → Fixed defect
+  2 → Reversible defect
+
+3. Continuous Variables
+
+- age → Age of patient in years
+- trestbps → Resting blood pressure (mm Hg)
+- chol → Serum cholesterol (mg/dl)
+- thalach → Maximum heart rate achieved
+- oldpeak → ST depression induced by exercise relative to rest
+
+4. Important Observations
+
+- Binary target → suitable for classification models
+- Mix of categorical and continuous features → some require encoding or scaling
+- Some features (cp, thal, slope) are ordinal categorical → can be treated differently than nominal categories
+- Continuous features may have skewed distributions → consider normalization for some ML models
+- Check for missing values (e.g., thal may have 0 representing missing/unknown)
+- Countplots for categorical variables vs target help understand distributions
+- Correlation heatmap highlights continuous features most associated with disease
+
+5. Recommended Analysis Steps
+
+1. EDA (Exploratory Data Analysis)
+   - Countplots for categorical variables vs target
+   - Histograms / KDE for continuous variables
+   - Correlation heatmap
+
+2. Data Preprocessing
+   - Encode categorical variables (cp, thal, slope)
+   - Scale continuous variables if using distance-based algorithms
+
+3. Modeling
+   - Classification models (Logistic Regression, Random Forest, XGBoost)
+   - Evaluate with Accuracy, ROC-AUC, Precision, Recall
+   
+4. Feature Importance
+   - Identify features most predictive of heart disease
